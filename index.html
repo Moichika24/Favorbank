@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FavorBank · Skill & Favor Barter Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- AUTH (FRD Step 1: Registration) -->
+<section id="auth" class="auth" hidden>
+  <div class="auth-pitch">
+    <div class="logo"><span class="coin">F</span>FavorBank</div>
+    <h1>Pay for help with your own skills.</h1>
+    <p>Teach, fix, cook, translate. Earn Favor Tokens (FT) for every hour you give, then spend them on someone else's. No cash involved.</p>
+    <ul class="rules">
+      <li><b>3 FT</b> welcome bonus, once per account</li>
+      <li><b>1 hour = 1 FT</b>, always</li>
+      <li>Tokens stay in <b>escrow</b> until both sides confirm</li>
+    </ul>
+  </div>
+  <form id="authForm" class="panel auth-form" novalidate>
+    <div class="tabs" role="tablist">
+      <button type="button" data-act="tab" data-mode="login" class="on">Sign in</button>
+      <button type="button" data-act="tab" data-mode="register">Create account</button>
+    </div>
+    <label class="reg-only" hidden>Full name<input name="name" autocomplete="name"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="6"></label>
+    <button class="btn primary" id="authSubmit">Sign in</button>
+    <div class="demo">
+      <span>Demo accounts</span>
+      <button type="button" data-act="demo" data-e="maya@demo.com">Maya</button>
+      <button type="button" data-act="demo" data-e="ben@demo.com">Ben</button>
+      <button type="button" data-act="demo" data-e="admin@favorbank.ph">Admin</button>
+    </div>
+  </form>
+</section>
+
+<!-- APP SHELL -->
+<div id="app" hidden>
+  <header class="top">
+    <div class="logo"><span class="coin">F</span>FavorBank</div>
+    <nav id="nav">
+      <button data-act="go" data-v="market">Marketplace</button>
+      <button data-act="go" data-v="bookings">My bookings</button>
+      <button data-act="go" data-v="ledger">Ledger</button>
+      <button data-act="go" data-v="profile">Profile</button>
+      <button data-act="go" data-v="admin" id="adminNav" hidden>Dispute review</button>
+    </nav>
+    <div class="wallet" title="Balance is calculated from ledger history">
+      <div><small>Available</small><strong id="bal">0.00</strong> FT</div>
+      <div class="esc"><small>In escrow</small><strong id="escBal">0.00</strong> FT</div>
+    </div>
+    <button class="btn ghost" data-act="logout">Sign out</button>
+  </header>
+  <main id="view"></main>
+</div>
+
+<!-- CREATE OFFER (FRD Step 3) -->
+<dialog id="listingDlg">
+  <form id="listingForm" method="dialog" class="dlg">
+    <h2>Create an offer</h2>
+    <label>Title<input name="title" required maxlength="80" placeholder="e.g. Guitar lessons for beginners"></label>
+    <label>Description<textarea name="description" rows="3" required maxlength="300"></textarea></label>
+    <div class="row">
+      <label>Category
+        <select name="category">
+          <option>Tutoring</option>
+          <option>Home</option>
+          <option>Tech</option>
+          <option>Creative</option>
+          <option>Care</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Hours of labor<input name="hours" type="number" min="0.5" step="0.5" value="1" required></label>
+    </div>
+    <p class="hint">Fixed price: <b id="priceHint">1.00 FT</b> (1 hour = 1 FT)</p>
+    <div class="row end">
+      <button type="button" class="btn ghost" data-act="closeDlg">Cancel</button>
+      <button class="btn primary">Publish offer</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toasts" aria-live="polite"></div>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
